@@ -1,0 +1,23 @@
+model:
+  base_model: "meta-llama/Llama-2-7b-hf"
+  task: "causal_lm"
+lora:
+  r: 16
+  alpha: 32
+  dropout: 0.05
+  target_modules: ["q_proj", "v_proj"]
+quantization:
+  load_in_4bit: true
+  bnb_4bit_compute_dtype: "float16"
+  bnb_4bit_quant_type: "nf4"
+training:
+  epochs: 3
+  batch_size: 4
+  gradient_accumulation_steps: 4
+  learning_rate: 0.0002
+  max_length: 512
+  warmup_ratio: 0.03
+data:
+  dataset: "tatsu-lab/alpaca"
+  split: "train[:1000]"
+  prompt_template: "### Instruction:\n{instruction}\n\n### Response:\n{output}"
